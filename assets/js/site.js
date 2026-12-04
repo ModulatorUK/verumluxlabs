@@ -36,25 +36,4 @@
     document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
   }
 
-  // Cursor-follow light on product cards and background
-  if (!reduce && window.matchMedia('(pointer: fine)').matches) {
-    document.querySelectorAll('.product').forEach(function (card) {
-      card.addEventListener('pointermove', function (ev) {
-        var r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
-        card.style.setProperty('--my', (ev.clientY - r.top) + 'px');
-      });
-    });
-
-    var glow = document.querySelector('.bg-glow');
-    var raf = 0;
-    window.addEventListener('pointermove', function (ev) {
-      if (raf || !glow) return;
-      raf = requestAnimationFrame(function () {
-        glow.style.setProperty('--mx', ev.clientX + 'px');
-        glow.style.setProperty('--my', ev.clientY + 'px');
-        raf = 0;
-      });
-    }, { passive: true });
-  }
 })();
