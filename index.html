@@ -1,357 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Verum Lux Labs</title>
-
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --bg: #12100c;
-  --border: rgba(255,255,255,0.07);
-  --border-hover: rgba(255,255,255,0.16);
-  --text: #f0ede8;
-  --muted: rgba(240,237,232,0.42);
-  --accent: #c9b99a;
-  --accent-dim: rgba(201,185,154,0.1);
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-html, body {
-  background: var(--bg);
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: 'Inter', sans-serif;
-  color: var(--text);
-  -webkit-font-smoothing: antialiased;
-}
-
-/* LAYOUT */
-.wrap {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 0 40px;
-}
-
-/* HERO */
-.hero {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 100px 0 80px;
-}
-
-.hero-eyebrow {
-  font-family: 'Syne', sans-serif;
-  font-size: 1rem;
-  letter-spacing: 0.06em;
-  color: var(--accent);
-  margin-bottom: 32px;
-}
-
-.hero h1 {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(3rem, 6vw, 5rem);
-  font-weight: 700;
-  margin-bottom: 28px;
-  line-height: 1.02;
-}
-
-.hero-sub {
-  font-size: 1rem;
-  color: var(--muted);
-  max-width: 460px;
-  line-height: 1.6;
-  margin-bottom: 48px;
-}
-
-.hero-cta {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-/* BUTTONS */
-.btn {
-  padding: 12px 24px;
-  border-radius: 6px;
-  font-size: 0.875rem;
-  text-decoration: none;
-  transition: 0.2s;
-}
-
-.btn-primary {
-  background: var(--text);
-  color: #12100c;
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-}
-
-.btn-ghost {
-  border: 1px solid var(--border);
-  color: var(--muted);
-}
-
-.btn-ghost:hover {
-  border-color: var(--border-hover);
-  color: var(--text);
-}
-
-/* SECTION */
-.section {
-  padding: 100px 0;
-}
-
-.section-label {
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 16px;
-}
-
-.section-intro {
-  font-size: 0.95rem;
-  color: var(--muted);
-  max-width: 560px;
-  line-height: 1.65;
-  margin-bottom: 48px;
-}
-
-/* GRID */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-/* CARD */
-.card {
-  padding: 32px 28px 28px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  min-height: 300px;
-  text-decoration: none;
-  color: inherit;
-  transition: 0.25s;
-  background: transparent;
-}
-
-.card.clickable:hover {
-  background: rgba(255,255,255,0.02);
-  border-color: var(--border-hover);
-}
-
-.card-logo {
-  width: 100px;
-  height: 100px;
-  margin-bottom: 28px;
-  object-fit: contain;
-}
-
-.card-title {
-  font-family: 'Syne', sans-serif;
-  font-size: 1.15rem;
-  margin-bottom: 10px;
-}
-
-.card-desc {
-  font-size: 0.875rem;
-  color: var(--muted);
-  flex: 1;
-  line-height: 1.6;
-}
-
-.card-footer {
-  margin-top: 28px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-
-.badge-soon {
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  padding: 5px 10px;
-  border: 1px solid rgba(201,185,154,0.3);
-  color: var(--accent);
-  background: var(--accent-dim);
-  white-space: nowrap;
-}
-
-.card-arrow {
-  color: var(--muted);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0.5;
-  transition: all 0.2s ease;
-  margin-left: auto;
-}
-
-.card-arrow svg {
-  display: block;
-}
-
-.card.clickable:hover .card-arrow {
-  opacity: 1;
-  transform: translate(3px, -3px);
-}
-
-/* STATUS */
-.status-bar {
-  padding: 24px 0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  text-align: center;
-  color: var(--muted);
-}
-
-/* CONTACT */
-.contact {
-  padding: 120px 0 100px;
-  text-align: center;
-}
-
-.contact-label {
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 20px;
-}
-
-.contact-text {
-  font-size: 0.95rem;
-  color: var(--muted);
-  margin-bottom: 24px;
-  line-height: 1.6;
-}
-
-.contact-email {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(1.6rem, 3.5vw, 2.6rem);
-  text-decoration: none;
-  color: var(--text);
-}
-
-/* FOOTER */
-.footer {
-  padding: 36px 0;
-  border-top: 1px solid var(--border);
-  text-align: center;
-  color: var(--muted);
-}
-
-/* MOBILE */
-@media (max-width: 780px) {
-  .wrap { padding: 0 20px; }
-  .grid { grid-template-columns: 1fr; }
-  .hero { padding: 80px 0 60px; }
-  .section { padding: 80px 0; }
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Verum Lux Labs is the independent creative laboratory of artist and founder German Pavelek—building digital products, music, cultural experiences and physical objects from original ideas.">
+  <meta name="theme-color" content="#0d0e0c">
+  <meta property="og:title" content="Verum Lux Labs — One imagination. Many forms.">
+  <meta property="og:description" content="An independent creative laboratory turning original ideas into digital products, music, cultural experiences and physical objects.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://verumluxlabs.com/">
+  <title>Verum Lux Labs — One imagination. Many forms.</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#0d0e0c; --panel:#141512; --panel-2:#1a1b17; --text:#f5f3e9;
+      --muted:#a4a69d; --line:rgba(245,243,233,.12); --line-2:rgba(245,243,233,.26);
+      --acid:#c9ff48; --violet:#957cff; --orange:#ff7b5d; --blue:#68b9ff;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    a{color:inherit}.wrap{width:min(1180px,calc(100% - 48px));margin:auto}
+    .nav{position:absolute;inset:0 0 auto;z-index:5;border-bottom:1px solid var(--line)}
+    .nav-in{height:78px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+    .brand{font:700 1.05rem 'Syne',sans-serif;letter-spacing:-.035em;text-decoration:none}
+    .links{display:flex;gap:28px}.links a{color:var(--muted);font-size:.82rem;text-decoration:none}.links a:hover{color:var(--text)}
+    .hero{min-height:100svh;display:flex;align-items:flex-end;padding:160px 0 74px;position:relative;overflow:hidden}
+    .hero:after{content:'';position:absolute;width:48vw;height:48vw;min-width:520px;min-height:520px;right:-14vw;top:6vh;border:1px solid rgba(201,255,72,.25);border-radius:50%;box-shadow:0 0 130px rgba(201,255,72,.05),inset 0 0 120px rgba(149,124,255,.04)}
+    .orbit{position:absolute;right:7vw;top:23vh;width:22vw;height:22vw;min-width:260px;min-height:260px;border:1px solid var(--line);border-radius:50%;transform:rotate(-18deg)}
+    .orbit:before,.orbit:after{content:'';position:absolute;border-radius:50%}.orbit:before{width:18px;height:18px;background:var(--acid);left:10%;top:11%;box-shadow:0 0 28px rgba(201,255,72,.45)}.orbit:after{width:54px;height:54px;background:var(--violet);right:-12px;bottom:18%}
+    .hero-in{position:relative;z-index:2;width:100%}.eyebrow,.label{color:var(--acid);font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+    h1{font:700 clamp(4rem,10.2vw,9.1rem)/.84 'Syne',sans-serif;letter-spacing:-.075em;margin:34px 0 38px;max-width:1060px}h1 span{color:var(--acid)}
+    .hero-bottom{display:grid;grid-template-columns:minmax(0,620px) auto;justify-content:space-between;align-items:end;gap:48px}
+    .hero-copy{font-size:clamp(1rem,1.5vw,1.24rem);color:var(--muted);line-height:1.65}.hero-note{color:var(--muted);font-size:.7rem;line-height:1.65;text-transform:uppercase;letter-spacing:.12em;text-align:right}
+    .section{padding:130px 0;border-top:1px solid var(--line)}
+    .section-head{display:grid;grid-template-columns:.7fr 1.3fr;gap:60px;margin-bottom:64px}.title{font:600 clamp(2.7rem,5.4vw,5rem)/.98 'Syne',sans-serif;letter-spacing:-.055em}.intro{color:var(--muted);line-height:1.75;max-width:570px;margin-top:24px}
+    .projects{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+    .project{grid-column:span 6;min-height:430px;border:1px solid var(--line);border-radius:20px;padding:30px;text-decoration:none;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:.25s ease;--pc:var(--text)}
+    .project:hover{border-color:var(--line-2);transform:translateY(-3px)}.project.wide{grid-column:span 8}.project.small{grid-column:span 4}
+    .project:after{content:'';position:absolute;width:230px;height:230px;right:-80px;bottom:-100px;border:1px solid var(--pc);border-radius:50%;opacity:.34}
+    .acid{--pc:var(--acid);background:linear-gradient(140deg,rgba(201,255,72,.09),transparent 55%)}.violet{--pc:var(--violet);background:linear-gradient(140deg,rgba(149,124,255,.1),transparent 55%)}.orange{--pc:var(--orange);background:linear-gradient(140deg,rgba(255,123,93,.1),transparent 55%)}.blue{--pc:var(--blue);background:linear-gradient(140deg,rgba(104,185,255,.1),transparent 55%)}.neutral{--pc:#eee6d5;background:linear-gradient(140deg,rgba(238,230,213,.06),transparent 55%)}
+    .p-top{display:flex;justify-content:space-between;gap:16px}.status{color:var(--pc);font-size:.64rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase}.arrow{color:var(--muted);font-size:1.1rem}
+    .mark{margin:auto 0 42px;font:700 clamp(3rem,7vw,6.2rem)/.8 'Syne',sans-serif;letter-spacing:-.08em;color:var(--pc)}.mark.word{font-size:clamp(2.4rem,4.8vw,4.9rem)}
+    .project h3{font:600 1.45rem 'Syne',sans-serif;letter-spacing:-.03em;margin-bottom:10px}.project p{color:var(--muted);font-size:.9rem;line-height:1.6;max-width:520px}
+    .manifesto{background:var(--acid);color:#10110e}.manifesto-in{padding:120px 0}.manifesto .label{color:#10110e;opacity:.62}.manifesto blockquote{font:600 clamp(2.7rem,6vw,6.4rem)/.98 'Syne',sans-serif;letter-spacing:-.06em;margin:38px 0 52px;max-width:1080px}
+    .manifesto-foot{display:grid;grid-template-columns:1fr 1fr;gap:60px;border-top:1px solid rgba(16,17,14,.25);padding-top:34px}.manifesto-foot p{line-height:1.65;max-width:480px}.manifesto-foot p:last-child{justify-self:end}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{min-height:410px;border:1px solid var(--line);border-radius:20px;padding:34px;display:flex;flex-direction:column;justify-content:space-between}.card.contact{background:var(--panel-2)}.card h2{font:600 clamp(2.2rem,4vw,4rem)/1 'Syne',sans-serif;letter-spacing:-.05em}.card p{color:var(--muted);line-height:1.7;max-width:500px}.email{font:600 clamp(1.25rem,2.4vw,2.15rem) 'Syne',sans-serif;text-decoration:none;border-bottom:1px solid var(--line-2);align-self:flex-start;padding-bottom:5px}
+    footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted);font-size:.72rem;line-height:1.6}.foot{display:flex;justify-content:space-between;gap:30px}
+    @media(max-width:860px){.links a:not(:last-child){display:none}.hero{min-height:900px}.orbit{right:-100px;top:150px}.hero-bottom,.section-head,.manifesto-foot,.two{grid-template-columns:1fr}.hero-note{text-align:left}.project,.project.wide,.project.small{grid-column:span 12;min-height:390px}.section{padding:95px 0}.manifesto-foot p:last-child{justify-self:start}}
+    @media(max-width:560px){.wrap{width:min(100% - 30px,1180px)}.nav-in{height:68px}.hero{min-height:820px;padding:130px 0 54px}h1{font-size:clamp(3rem,14.5vw,4.2rem);letter-spacing:-.065em}.hero:after{right:-430px;top:50px}.orbit{opacity:.42;right:-170px;top:135px}.section-head{gap:28px;margin-bottom:44px}.project{padding:24px;min-height:350px;border-radius:16px}.mark{margin-bottom:34px}.manifesto-in{padding:90px 0}.card{min-height:370px;padding:26px}.foot{flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project{transition:none}}
+  </style>
 </head>
-
 <body>
-
-<section class="hero">
-  <div class="wrap">
-    <p class="hero-eyebrow">Verum Lux Labs</p>
-    <h1>Products for music,<br>culture & discovery.</h1>
-    <p class="hero-sub">Independent products built around music.</p>
-
-    <div class="hero-cta">
-      <a href="#products" class="btn btn-primary">Explore projects</a>
-      <a href="#contact" class="btn btn-ghost">Get in touch</a>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="products">
-  <div class="wrap">
-    <p class="section-label">Current projects</p>
-    <p class="section-intro">
-      Each product focuses on a different side of music discovery — from physical places and cultural history to digital platforms and artist infrastructure.
-    </p>
-
-    <div class="grid">
-
-      <a class="card clickable" href="https://tunewalk.app" target="_blank" rel="noopener">
-        <img src="tunewalk.png" class="card-logo" alt="TuneWalk logo">
-        <h3 class="card-title">TuneWalk</h3>
-        <p class="card-desc">Explore cities through curated music heritage tours. Launching with London.</p>
-        <div class="card-footer">
-          <span class="badge-soon">Coming soon</span>
-          <span class="card-arrow" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-              <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-        </div>
-      </a>
-
-      <a class="card clickable" href="https://beatsportal.com" target="_blank" rel="noopener">
-        <img src="beatsportal.png" class="card-logo" alt="BeatsPortal logo">
-        <h3 class="card-title">BeatsPortal</h3>
-        <p class="card-desc">A cleaner submission platform for electronic music producers and curators.</p>
-        <div class="card-footer">
-          <span class="card-arrow" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-              <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-        </div>
-      </a>
-
-      <a class="card clickable" href="https://modulatorrecords.com" target="_blank" rel="noopener">
-        <img src="modulator.png" class="card-logo" alt="Modulator Records logo">
-        <h3 class="card-title">Modulator Records</h3>
-        <p class="card-desc">Independent label focused on artists, releases, and long-term identity.</p>
-        <div class="card-footer">
-          <span class="card-arrow" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-              <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-        </div>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<div class="status-bar">
-  London-based • Independent product lab • Actively building
-</div>
-
-<section class="contact" id="contact">
-  <div class="wrap">
-    <div class="contact-label">Get in touch</div>
-    <p class="contact-text">Have a project in mind? Let’s talk.</p>
-    <a class="contact-email" href="mailto:hello@verumluxlabs.com">
-      hello@verumluxlabs.com
-    </a>
-  </div>
-</section>
-
-<footer class="footer">
-     © 2026 Verum Lux Ltd, trading as Verum Lux Labs. Registered in England and Wales, company no. 16829396. All rights reserved.
-</footer>
-
+  <header class="nav"><div class="wrap nav-in"><a class="brand" href="#top">Verum Lux Labs</a><nav class="links" aria-label="Main navigation"><a href="#projects">Projects</a><a href="#laboratory">The laboratory</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
+  <main id="top">
+    <section class="hero"><div class="orbit" aria-hidden="true"></div><div class="wrap hero-in"><p class="eyebrow">Independent creative laboratory · London</p><h1>One imagination.<br><span>Many forms.</span></h1><div class="hero-bottom"><p class="hero-copy">Verum Lux turns original ideas into digital products, music, cultural experiences and physical objects—created independently and built to exist in the real world.</p><p class="hero-note">Founded by artist and creator<br>German Pavelek</p></div></div></section>
+    <section class="section" id="projects"><div class="wrap"><div class="section-head"><p class="label">Selected projects</p><div><h2 class="title">Ideas in motion.</h2><p class="intro">Different subjects, one creative practice. These projects move between technology, music, art and culture—each beginning with a question worth exploring.</p></div></div>
+      <div class="projects">
+        <a class="project wide acid" href="https://unfollowhub.com" target="_blank" rel="noopener"><div class="p-top"><span class="status">Live · Digital product</span><span class="arrow">↗</span></div><div class="mark">UH</div><div><h3>UnfollowHub</h3><p>A privacy-first way to understand and manage your Instagram connections—without sharing a password or giving third-party access to your account.</p></div></a>
+        <a class="project small neutral" href="https://modulatorrecords.com" target="_blank" rel="noopener"><div class="p-top"><span class="status">Active · Music</span><span class="arrow">↗</span></div><div class="mark">M</div><div><h3>Modulator Records</h3><p>The independent home of German Pavelek's music, releases and evolving artistic identity.</p></div></a>
+        <a class="project small orange" href="https://orbiart.com" target="_blank" rel="noopener"><div class="p-top"><span class="status">In development · Art objects</span><span class="arrow">↗</span></div><div class="mark">O</div><div><h3>OrbiArt</h3><p>Space exploration imagery and fine art transformed into metal prints, bookmarks, coasters and collectable gifts.</p></div></a>
+        <article class="project wide violet"><div class="p-top"><span class="status">In development · Museum companion</span></div><div class="mark word">ArtLens</div><div><h3>ArtLens</h3><p>A personal museum companion for discovering artworks, understanding their stories and creating an audio guide around your own curiosity.</p></div></article>
+        <a class="project wide blue" href="https://tunewalk.app" target="_blank" rel="noopener"><div class="p-top"><span class="status">In development · Music &amp; place</span><span class="arrow">↗</span></div><div class="mark word">TuneWalk</div><div><h3>TuneWalk</h3><p>Explore cities through music heritage, location-aware storytelling and curated walking experiences—beginning with London.</p></div></a>
+        <a class="project small violet" href="https://beatsportal.com" target="_blank" rel="noopener"><div class="p-top"><span class="status">Being reimagined · Music licensing</span><span class="arrow">↗</span></div><div class="mark">BP</div><div><h3>BeatsPortal</h3><p>Evolving from a submission platform into a licensing destination for independent electronic music.</p></div></a>
+      </div>
+    </div></section>
+    <section class="manifesto" id="laboratory"><div class="wrap manifesto-in"><p class="label">The laboratory</p><blockquote>Curiosity is not a distraction. It is the beginning of the work.</blockquote><div class="manifesto-foot"><p>Verum Lux is a place for ideas that do not fit neatly into a single discipline. Software can become a cultural tool. Music can map a city. Space imagery can become an object you hold.</p><p>The work is independent, exploratory and practical: imagine something, build it, test it and allow it to become real.</p></div></div></section>
+    <section class="section" id="about"><div class="wrap two"><article class="card"><p class="label">Behind Verum Lux</p><h2>Created by<br>German Pavelek.</h2><p>An artist, musician and independent product creator based in London, working across software, sound, art and cultural discovery. Verum Lux Ltd gives those ideas a home—and the structure to grow into a body of work.</p></article><article class="card contact" id="contact"><p class="label">Contact</p><h2>Follow what<br>comes next.</h2><p>For conversations about the projects, creative collaboration, licensing or the wider Verum Lux world, write to:</p><a class="email" href="mailto:hello@verumluxlabs.com">hello@verumluxlabs.com</a></article></div></section>
+  </main>
+  <footer><div class="wrap foot"><span>© 2026 Verum Lux Ltd, trading as Verum Lux Labs.</span><span>Registered in England and Wales · Company no. 16829396</span></div></footer>
 </body>
 </html>
