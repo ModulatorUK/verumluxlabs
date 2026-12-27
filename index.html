@@ -30,10 +30,10 @@
     .brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:var(--text)}.brand-mark{width:34px;height:27px;display:block;flex:none}.brand-word{font:700 1rem 'Syne',sans-serif;letter-spacing:.055em;line-height:1;white-space:nowrap}.brand-labs{font-size:.69em;font-weight:600;letter-spacing:.12em;color:var(--muted);margin-left:.28em}
     .links{display:flex;gap:28px}.links a{color:var(--muted);font-size:.82rem;text-decoration:none}.links a:hover{color:var(--text)}
     .hero{min-height:100svh;display:flex;align-items:flex-end;padding:160px 0 74px;position:relative;overflow:hidden}
-    .hero:after{content:'';position:absolute;width:48vw;height:48vw;min-width:520px;min-height:520px;right:-14vw;top:6vh;border:1px solid rgba(201,255,72,.25);border-radius:50%;box-shadow:0 0 130px rgba(201,255,72,.05),inset 0 0 120px rgba(149,124,255,.04)}
-    .orbit{position:absolute;right:7vw;top:23vh;width:22vw;height:22vw;min-width:260px;min-height:260px;border:1px solid var(--line);border-radius:50%;transform:rotate(-18deg)}
-    .orbit:before,.orbit:after{content:'';position:absolute;border-radius:50%}.orbit:before{width:18px;height:18px;background:var(--acid);left:10%;top:11%;box-shadow:0 0 28px rgba(201,255,72,.45)}.orbit:after{width:54px;height:54px;background:var(--violet);right:-12px;bottom:18%}
-    .hero-in{position:relative;z-index:2;width:100%}.eyebrow,.label{color:var(--acid);font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+    
+    
+    
+    .hero-in{position:relative;z-index:2}.eyebrow,.label{color:var(--acid);font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
     h1{font:700 clamp(4rem,10.2vw,9.1rem)/.84 'Syne',sans-serif;letter-spacing:-.075em;margin:34px 0 38px;max-width:1060px}h1 span{color:var(--acid)}
     .hero-bottom{display:grid;grid-template-columns:minmax(0,620px) auto;justify-content:space-between;align-items:end;gap:48px}
     .hero-copy{font-size:clamp(1rem,1.5vw,1.24rem);color:var(--muted);line-height:1.65}.hero-note{color:var(--muted);font-size:.7rem;line-height:1.65;text-transform:uppercase;letter-spacing:.12em;text-align:right}
@@ -42,7 +42,7 @@
     .projects{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
     .project{grid-column:span 6;min-height:320px;border:1px solid var(--line);border-radius:20px;padding:30px;text-decoration:none;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:.25s ease;--pc:var(--text)}
     .project:hover{border-color:var(--line-2);transform:translateY(-3px)}.project.wide{grid-column:span 8}.project.small{grid-column:span 4}
-    .project:after{content:'';position:absolute;width:230px;height:230px;right:-80px;bottom:-100px;border:1px solid var(--pc);border-radius:50%;opacity:.34}
+    .project:after{content:'';position:absolute;top:-1px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--pc),transparent);opacity:.7;pointer-events:none}.project:before{content:'';position:absolute;top:0;left:20%;right:20%;height:90px;background:linear-gradient(var(--pc),transparent);opacity:.06;filter:blur(18px);pointer-events:none}
     .acid{--pc:var(--acid);background:linear-gradient(140deg,rgba(201,255,72,.09),transparent 55%)}.violet{--pc:var(--violet);background:linear-gradient(140deg,rgba(149,124,255,.1),transparent 55%)}.orange{--pc:var(--orange);background:linear-gradient(140deg,rgba(255,123,93,.1),transparent 55%)}.blue{--pc:var(--blue);background:linear-gradient(140deg,rgba(104,185,255,.1),transparent 55%)}.neutral{--pc:#eee6d5;background:linear-gradient(140deg,rgba(238,230,213,.06),transparent 55%)}
     .p-top{display:flex;justify-content:space-between;gap:16px;margin-bottom:28px}.status{color:var(--pc);font-size:.64rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase}.arrow{color:var(--muted);font-size:1.1rem}
     .mark{margin:auto 0 30px;font:700 clamp(3rem,7vw,6.2rem)/.8 'Syne',sans-serif;letter-spacing:-.08em;color:var(--pc)}.mark.word{font-size:clamp(2.4rem,4.8vw,4.9rem)}
@@ -52,15 +52,15 @@
     .manifesto-foot{display:grid;grid-template-columns:1fr 1fr;gap:60px;border-top:1px solid rgba(16,17,14,.25);padding-top:34px}.manifesto-foot p{line-height:1.65;max-width:480px}.manifesto-foot p:last-child{justify-self:end}
     .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{min-height:410px;border:1px solid var(--line);border-radius:20px;padding:34px;display:flex;flex-direction:column;justify-content:space-between}.card.contact{background:var(--panel-2)}.card h2{font:600 clamp(2.2rem,4vw,4rem)/1 'Syne',sans-serif;letter-spacing:-.05em}.card p{color:var(--muted);line-height:1.7;max-width:500px}.email{font:600 clamp(1.25rem,2.4vw,2.15rem) 'Syne',sans-serif;text-decoration:none;border-bottom:1px solid var(--line-2);align-self:flex-start;padding-bottom:5px}
     footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted);font-size:.72rem;line-height:1.6}.foot{display:flex;justify-content:space-between;gap:30px}
-    @media(max-width:860px){.links a:not(:last-child){display:none}.hero{min-height:900px}.orbit{right:-100px;top:150px}.hero-bottom,.section-head,.manifesto-foot,.two{grid-template-columns:1fr}.hero-note{text-align:left}.project,.project.wide,.project.small{grid-column:span 12;min-height:300px}.section{padding:95px 0}.manifesto-foot p:last-child{justify-self:start}}
-    @media(max-width:560px){.wrap{width:min(100% - 30px,1180px)}.nav-in{height:68px}.hero{min-height:820px;padding:130px 0 54px}h1{font-size:clamp(3rem,14.5vw,4.2rem);letter-spacing:-.065em}.hero:after{right:-430px;top:50px}.orbit{opacity:.42;right:-170px;top:135px}.section-head{gap:28px;margin-bottom:44px}.project{padding:24px;min-height:280px;border-radius:16px}.mark{margin-bottom:34px}.manifesto-in{padding:90px 0}.card{min-height:370px;padding:26px}.foot{flex-direction:column}}
+    @media(max-width:860px){.links a:not(:last-child){display:none}.hero{min-height:900px}.hero-bottom,.section-head,.manifesto-foot,.two{grid-template-columns:1fr}.hero-note{text-align:left}.project,.project.wide,.project.small{grid-column:span 12;min-height:300px}.section{padding:95px 0}.manifesto-foot p:last-child{justify-self:start}}
+    @media(max-width:560px){.wrap{width:min(100% - 30px,1180px)}.nav-in{height:68px}.hero{min-height:820px;padding:130px 0 54px}h1{font-size:clamp(3rem,14.5vw,4.2rem);letter-spacing:-.065em}.section-head{gap:28px;margin-bottom:44px}.project{padding:24px;min-height:280px;border-radius:16px}.mark{margin-bottom:34px}.manifesto-in{padding:90px 0}.card{min-height:370px;padding:26px}.foot{flex-direction:column}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project{transition:none}}
-  </style>
+  .hero-form{position:absolute;right:2vw;top:9vh;width:min(28vw,440px);height:min(35vw,550px);pointer-events:none}@media(max-width:860px){.hero-form{right:-40px;top:90px;width:300px;height:340px;opacity:.55}}@media(max-width:560px){.hero-form{right:-60px;top:70px;width:220px;height:250px;opacity:.45}}</style>
 </head>
 <body>
   <header class="nav"><div class="wrap nav-in"><a class="brand" href="#top" aria-label="Verum Lux Labs home"><svg class="brand-mark" viewBox="0 0 68 54" aria-hidden="true"><path fill="currentColor" d="M0 2h14l15 31L45 2h14L31 54z"/><path fill="currentColor" d="M45 2h13v39h10v11H45z"/></svg><span class="brand-word">VERUM LUX <span class="brand-labs">LABS</span></span></a><nav class="links" aria-label="Main navigation"><a href="#projects">Projects</a><a href="#laboratory">The laboratory</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
   <main id="top">
-    <section class="hero"><div class="orbit" aria-hidden="true"></div><div class="wrap hero-in"><p class="eyebrow">Independent creative laboratory · London</p><h1>One imagination.<br><span>Many forms.</span></h1><div class="hero-bottom"><p class="hero-copy">Verum Lux turns original ideas into digital products, music, cultural experiences and physical objects—created independently and built to exist in the real world.</p><p class="hero-note">Independently founded<br>and created in London</p></div></div></section>
+    <section class="hero"><canvas class="hero-form" aria-hidden="true"></canvas><div class="wrap hero-in"><p class="eyebrow">Independent creative laboratory · London</p><h1>One imagination.<br><span>Many forms.</span></h1><div class="hero-bottom"><p class="hero-copy">Verum Lux turns original ideas into digital products, music, cultural experiences and physical objects—created independently and built to exist in the real world.</p><p class="hero-note">Independently founded<br>and created in London</p></div></div></section>
     <section class="section" id="projects"><div class="wrap"><div class="section-head"><p class="label">Selected projects</p><div><h2 class="title">Ideas in motion.</h2><p class="intro">Different subjects, one creative practice. These projects move between technology, music, art and culture—each beginning with a question worth exploring.</p></div></div>
       <div class="projects">
         <a class="project wide acid" href="https://unfollowhub.com" target="_blank" rel="noopener"><div class="p-top"><span class="status">Live · Digital product</span><span class="arrow">↗</span></div><img class="project-logo uh" src="unfollowhub-logo.png" alt="UnfollowHub"><div><h3 class="sr-only">UnfollowHub</h3><p>A privacy-first way to understand and manage your Instagram connections—without sharing a password or giving third-party access to your account.</p></div></a>
@@ -75,5 +75,37 @@
     <section class="section" id="about"><div class="wrap two"><article class="card"><p class="label">Behind Verum Lux</p><h2>One vision.<br>A growing body of work.</h2><p>Founded and independently run in London, Verum Lux works across software, sound, art and cultural discovery. Verum Lux Ltd gives these ideas a home—and the structure to grow into a connected body of work.</p></article><article class="card contact" id="contact"><p class="label">Contact</p><h2>Follow what<br>comes next.</h2><p>For conversations about the projects, creative collaboration, licensing or the wider Verum Lux world, write to:</p><a class="email" href="mailto:hello@verumluxlabs.com">hello@verumluxlabs.com</a></article></div></section>
   </main>
   <footer><div class="wrap foot"><span>© 2026 Verum Lux Ltd, trading as Verum Lux Labs.</span><span>Registered in England and Wales · Company no. 16829396</span></div></footer>
+<script>(function(){
+  var c=document.querySelector('.hero-form'); if(!c||!c.getContext) return;
+  var ctx=c.getContext('2d'), col='#c9ff48', W=0, H=0, running=true, raf=0;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){var r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;c.width=W*d;c.height=H*d;ctx.setTransform(d,0,0,d,0,0);}
+  function draw(t){
+    var N=26, cx=W*.5, cy=H*.5, R=Math.min(W,H)*.44;
+    ctx.clearRect(0,0,W,H); ctx.lineWidth=1.25; ctx.strokeStyle=col;
+    for(var k=0;k<N;k++){
+      var f=1-k/N, r0=R*(0.12+0.88*f), amp=0.78*f+0.14;
+      var ox=R*.16*(1-f)*Math.cos(t*.2+1.2), oy=R*.12*(1-f)*Math.sin(t*.17+.4)+R*.16*(1-f);
+      ctx.globalAlpha=0.5+0.5*f; ctx.beginPath();
+      for(var i=0;i<=240;i++){
+        var a=i/240*Math.PI*2, ph=t*.4+k*.035;
+        var d=1+amp*(0.42*Math.sin(2*a+ph+.6)+0.28*Math.sin(3*a-ph*1.2+1.1)+0.14*Math.sin(5*a+ph*.8+2.2)+0.05*Math.sin(8*a-ph*1.5+k*.15));
+        var x=cx+ox+Math.cos(a)*r0*d*.72, y=cy+oy+Math.sin(a)*r0*d*.9;
+        i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+      }
+      ctx.closePath(); ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+  }
+  function loop(now){ draw(window.__formT!=null?window.__formT:3+now/1000); raf=running&&!reduce?requestAnimationFrame(loop):0; }
+  function start(){ if(!raf&&!reduce){running=true;raf=requestAnimationFrame(loop);} }
+  function stop(){ running=false; if(raf){cancelAnimationFrame(raf);raf=0;} }
+  size(); draw(3);
+  window.addEventListener('resize',function(){size();draw(3);});
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(e){ e[0].isIntersecting?start():stop(); }).observe(c); } else start();
+  document.addEventListener('visibilitychange',function(){ document.hidden?stop():start(); });
+  window.__formDraw=function(){draw(window.__formT);};
+})();
+</script>
 </body>
 </html>
